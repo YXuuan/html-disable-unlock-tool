@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>解除限制 · 测试夹具</title>
+<style>
+  body { font: 14px/1.6 "Segoe UI", sans-serif; margin: 0; padding: 24px; width: 640px; }
+  .row { margin: 12px 0; }
+  button, input, select, textarea { font: inherit; padding: 6px 10px; }
+  /* 纯 CSS 禁用：没有 disabled 属性，只靠 pointer-events + 类名 */
+  .is-disabled { pointer-events: none; opacity: .55; background: #eee; border: 1px solid #ccc; padding: 8px 12px; }
+  .adbox { display: inline-block; padding: 16px 22px; border: 1px dashed #bbb; background: #fafafa; }
+  #spacer { height: 140px; }
+  #restricted { pointer-events: none; background: #ffe8e8; padding: 8px 12px; display: inline-block; }
+</style>
+</head>
+<body>
+  <div class="row"><button id="b1" disabled>disabled 按钮</button></div>
+  <div class="row"><input id="i1" readonly value="readonly 输入框"></div>
+  <div class="row"><button id="b2" class="is-disabled">纯 CSS 禁用按钮</button></div>
+  <div class="row"><div id="wrap" class="adbox" aria-disabled="true">aria-disabled 容器</div></div>
+  <div class="row"><fieldset id="fs" disabled><input id="i3" value="fieldset 内的输入框"></fieldset></div>
+  <div class="row"><select id="s1" disabled><option>禁用下拉</option></select></div>
+  <div class="row"><textarea id="t1" readonly rows="2" cols="24">readonly 文本域</textarea></div>
+  <div class="row"><span id="restricted">pointer-events:none 的 div</span></div>
+  <div class="row"><button id="free" onclick="window.__clicks = (window.__clicks || 0) + 1">正常按钮</button></div>
+  <div class="row"><button id="b4" disabled onclick="window.__clicks = (window.__clicks || 0) + 1">disabled 但带 onclick</button></div>
+  <div id="spacer"></div>
+</body>
+</html>

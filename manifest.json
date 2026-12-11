@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "解除限制 · Unlocker",
+  "short_name": "解除限制",
+  "version": "1.0.0",
+  "description": "点击工具栏图标开启后，鼠标悬停即解除表单控件的 disabled / readonly / aria-disabled / pointer-events 限制。不自动点击、不提交表单、不改页面业务逻辑。",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "解除限制：已关闭（点击开启）",
+    "default_icon": {
+      "16": "icons/icon-off-16.png",
+      "32": "icons/icon-off-32.png",
+      "48": "icons/icon-off-48.png",
+      "128": "icons/icon-off-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-off-16.png",
+    "32": "icons/icon-off-32.png",
+    "48": "icons/icon-off-48.png",
+    "128": "icons/icon-off-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/selector-adapter.js",
+        "content/unlock-core.js",
+        "content/hud.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": false
+    }
+  ],
+  "commands": {
+    "toggle-page-unlock": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "整页解除 / 恢复本页限制"
+    }
+  }
+}
